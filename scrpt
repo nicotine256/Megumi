@@ -1,0 +1,21 @@
+const surpriseBtn = document.getElementById('surprise-btn');
+const emojiPopup = document.getElementById('emoji-popup');
+const kissSound = document.getElementById('kiss-sound');
+
+surpriseBtn.addEventListener('click', () => {
+    // Play kiss sound (if supported)
+    if (kissSound) {
+        kissSound.currentTime = 0;
+        kissSound.play().catch(() => console.log('Sound not supported'));
+    }
+    // Show popup with emoji and compact hearts
+    emojiPopup.style.opacity = '1';
+    emojiPopup.style.transform = 'translate(-50%, -50%) scale(1)';
+    
+    // After 2 seconds, start burst animation
+    setTimeout(() => {
+        emojiPopup.style.transition = 'transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 1s ease-out';
+        emojiPopup.style.transform = 'translate(-50%, -50vh) scale(2)';
+        emojiPopup.style.opacity = '0';
+    }, 2000);
+});
